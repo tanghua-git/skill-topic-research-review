@@ -1,109 +1,118 @@
-# Skill: 课题研究综述助手 (Topic Research Review)
+# Skill: 课题研究综述助手 (Topic Research Review) v2.0
 
 ![GitHub Repo stars](https://img.shields.io/github/stars/tanghua-git/skill-topic-research-review?style=flat-square)
 ![GitHub last commit](https://img.shields.io/github/last-commit/tanghua-git/skill-topic-research-review?style=flat-square)
 ![GitHub](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![Topics](https://img.shields.io/badge/tags-literature--review%20%7C%20ai--education%20%7C%20human--ai--collaboration-brightgreen?style=flat-square)
 
-> **面向中小学教师的课题申报文献综述工具** — AI 负责检索整理，教师负责判断决策。按县级 / 市级 / 省级三档强度分步引导，产出可直接粘贴到课题申报书的文献综述（含 GB/T 7714 参考文献）。
->
-> A human-AI collaborative literature review assistant for K-12 teachers' research project proposals. AI handles retrieval & organization; teachers keep all judgment calls. Three intensity tiers (county / city / province), with output ready to paste into proposal forms, including GB/T 7714 references.
+> **面向中小学教师的课题申报文献综述工具** — 按申报书栏目、字数与参考文献限额，做"人机协同"综述：AI 负责检索留痕、证据矩阵、主题归纳、格式与合规校验；教师负责问题、判断、研究空白与结论。支持县级 / 市级 / 省级三档，产出可直接粘贴申报书的综述（格式 A/B/C/D，含 **GB/T 7714—2025** 参考文献、检索留痕与合规自检）。
 
 ---
 
-## 🌟 Features
+## 🌟 核心能力（v2.0）
 
-| Capability | Description |
-|-----------|-------------|
-| **3 Intensity Tiers** 🎚️ | Lite (county-level, 4 steps, ~40 min) / Standard (city-level, 6 steps, ~2 h) / Pro (provincial key projects, 7 steps) |
-| **Human-in-the-Loop** 🤝 | AI does front-stage work (search, summarize, classify, compare); teachers make back-stage judgments (research questions, evidence selection, conclusions) — **AI never writes conclusions for you** |
-| **Evidence Cards** 🗂️ | Star-rated credibility (⭐⭐⭐ empirical / ⭐⭐ experience summary / ⭐ opinion piece), three template depths by tier |
-| **Anti-Pitfall Review** 🛡️ | Mandatory over-claim audit in EVERY tier — lists inferences reviewers would challenge; teacher rules on each one |
-| **CNKI Search Templates** 🔍 | Fill-in-the-blank search strings + per-subject keyword library |
-| **4 Output Formats** 📄 | A academic / B research report / C full proposal section / D brief — all with GB/T 7714 references |
-| **Writing Discipline** 📏 | Citations must reference evidence-card IDs; no information beyond the cards; disagreements are never smoothed into fake consensus |
+| 能力 | 说明 |
+|------|------|
+| **申报书适配** 🧾 | Step 0 生成《申报规格卡》：栏目名、字数、参考文献限项、匿名/查重/AIGC 要求；内置常见申报规格（全国/四川/浙江/广东/上海等，标注来源与日期） |
+| **三档流程** 🎚️ | Lite（4 次交互）/ Standard（6–8 次）/ Pro（9–14 次，S1–S5 逐节），按档位压缩；不再承诺虚假时长 |
+| **检索留痕** 🔍 | PICo 拆题、3 套检索式（宽/窄/备）、多库、纳入排除、检索留痕表、引文追踪；AI 不登录知网、不伪造命中数 |
+| **证据矩阵** 🗂️ | 三档证据卡（核心字段 4/7/10 + 公共字段）、证据等级、质量三问、"读到原文：是/仅摘要/否"、核验状态 |
+| **主题综合与 gap** 🧩 | 归类三法、比较四维、段落写作 5 条、Miles 七类研究空白、三句式论证、gap→研究内容映射 |
+| **防坑审查** 🛡️ | S1–S5、评审 10 问、过度推论词表、成立条件表；全档必做 |
+| **人机分工** 🤝 | AI 不替教师写核心判断、实践建议、研究空白；只给问句、空框、反例 |
+| **格式与合规** 📄 | GB/T 7714—2025（默认）；格式 A/B/C/D 齐全；AI 使用边界与声明模板；匿名/查重/诚信红线 |
+| **机检** ✅ | `scripts/lint_review.py`：字数、文献数/结构、格式、引用对应、占位符、过度推论词、匿名、教师字段、检索留痕、证据矩阵等 11 项主检（C1–C11）+ 1 项确认门辅助（C12） |
 
 ---
 
-## 📦 Installation
-
-### As an ima.copilot Skill
+## 📦 安装
 
 ```bash
 git clone https://github.com/tanghua-git/skill-topic-research-review.git
 ima_skill_create -d skill-topic-research-review
 ```
 
-### As a Standalone AI Agent Skill
+---
 
-Copy `SKILL.md` and the `references/` folder into your agent's skills directory.
+## 🚀 使用
+
+触发词：**课题文献综述 / 课题研究综述 / 帮我写文献综述 / 课题申报书综述 / 选题依据 / 国内外研究现状述评 / 协同综述 / 人机协同综述**
+
+技能启动先问：档位 + 申报类型/地区 + 总字数 + 参考文献限项 + 是否匿名/查重/AIGC 要求 + 如需匿名需屏蔽的校名/人名/地名（可回答"不知道"用默认）。
+
+### 流程（Step 0–8）
+
+```
+Step 0 申报体检 → Step 1 问题澄清 → Step 2 检索与留痕 → Step 3 证据矩阵
+      → Step 4 主题综合 → Step 5 研究空白与切入点 → Step 6 防坑与边界
+      → Step 7 写作与审读 → Step 8 合规与交付（→ 09_合规自检.md，lint）
+```
+
+- **Lite（4 次交互）**：Step 0+1 → 2+3 → 4+5+6（主题归类+gap+防坑，合并 1 次）→ 7+8（格式 D）；不产出 04/07。
+- **Standard（6–8 次）**：Step 0+1 → 2 → 3 → 4+5 → 6 → 7 → 8（格式 C/D）。
+- **Pro（9–14 次）**：Step 0–8 全量 + S1–S5 逐节 + 双文档（格式 A/B/C）。
+
+### 输出目录
+
+```
+课题综述-[主题]-[日期]/
+├── 00_申报规格卡.md        01_问题界定.md        02_检索策略与留痕.md
+├── 03_证据矩阵.md          04_主题综合.md        05_研究空白与切入点.md
+├── 06_防坑与边界.md        07_初稿.md            08_文献综述终稿.md
+├── 08b_评审记录.md(Pro)    09_合规自检.md        review_state.json
+```
+
+### 机检
+
+```bash
+python3 scripts/lint_review.py --dir <输出目录>
+```
+
+退出码 0 表示无 FAIL；`--strict` 时 WARN 也算失败；`--json` 可输出机器可读结果。
 
 ---
 
-## 🚀 Usage
-
-Trigger words: **课题文献综述 / 课题研究综述 / 帮我写文献综述 / 课题申报书综述 / 协同综述**
-
-The skill ALWAYS starts by asking your project tier (this step cannot be skipped):
-
-```
-① 县级课题 / 第一次做课题   → Lite（约 40 分钟，4 步）
-② 市级课题 / 省级一般课题   → Standard（约 2 小时，6 步）
-③ 省级重点课题 / 成果要投稿 → Pro（分多次完成，7 步）
-```
-
-### 🟢 Lite Workflow (4 steps)
-
-1. **选题澄清**（1 次交互：课题名称 + 想解决的实际困惑 + 检索范围）
-2. **证据卡**（8–12 张简版卡，教师只需剔除不相关的）
-3. **防坑审查**（⚠ 强制环节：教师逐条表态"过度推论清单"）
-4. **生成终稿**（教师亲笔填核心判断 / 实践建议 / 研究空白 → 格式 D，1500–2500 字）
-
-### 🟡 Standard Workflow (6 steps)
-
-Lite 基础上增加：检索策略逐项确认、文献分歧清单确认、"适用 / 谨慎转述 / 不适用"三档边界、初稿卡顿标记 → 格式 C（4000–5000 字）
-
-### 🔴 Pro Workflow (7 steps)
-
-边界诘问 S1–S5、硬数据原文核对清单、双文档交付（评审记录 + 标准文档）→ 格式 A 学术版
-
----
-
-## 📁 Repository Structure
+## 📁 仓库结构
 
 ```
 skill-topic-research-review/
-├── SKILL.md              # Main skill file (187 lines)
-├── README.md             # This file
-└── references/
-    ├── cnki_search.md        # 知网检索式填空模板
-    ├── subject_keywords.md   # 分学科检索词库
-    ├── evidence_cards.md     # 证据卡三档模板
-    ├── formats.md            # 终稿格式 A / C / D 模板
-    ├── gbt7714.md            # GB/T 7714 参考文献国标规范
-    ├── review_guide.md       # 分歧与边界诘问话术（Standard / Pro）
-    ├── pro_mode.md           # Pro 版完整 7 步流程
-    └── checklist.md          # 综述提交前自查表
+├── SKILL.md                          # 主文件（v2.0）
+├── README.md
+├── references/
+│   ├── intake_template.md            # 申报规格卡、常见规格、字数预算
+│   ├── search_strategy.md            # 检索策略、多库、留痕、引文追踪
+│   ├── subject_keywords.md           # 分学科检索词（2025 课标口径 + 英文）
+│   ├── evidence_cards.md             # 证据卡、证据矩阵、质量三问
+│   ├── synthesis_gap.md              # 主题综合、段落规则、Miles gap
+│   ├── review_guide.md               # S1–S5、评审 10 问、教师话术
+│   ├── formats.md                    # 格式 A/B/C/D、栏目变体
+│   ├── gbt7714.md                    # GB/T 7714—2025 规范
+│   ├── policy_refs.md                # 政策/课标时效清单（2026-12-15 核验）
+│   ├── ai_integrity.md               # AI 边界、声明、诚信/匿名/查重
+│   ├── checklist.md                  # 评审 20 项 + 机检
+│   └── pro_mode.md                   # Pro 9 步、状态文件、双文档
+├── scripts/
+│   └── lint_review.py                # 机检脚本
+└── tests/
+    ├── test_lint.py                  # 19 个 lint 单测
+    └── cases/                        # 3 个端到端案例说明
 ```
 
 ---
 
-## 🧭 Design Philosophy
+## 🧭 设计原则
 
-> **AI 不替教师下结论。**
->
-> 核心判断、实践建议、研究空白必须由教师亲笔填写——这不是形式主义，而是让综述经得起评审专家追问的唯一方式。
->
-> *AI organizes; teachers judge. Core conclusions, practical suggestions, and research gaps must be written by the teacher — that's what makes the review defensible.*
-
----
-
-## 🔗 Related Projects
-
-- [skill-instructional-design](https://github.com/tanghua-git/skill-instructional-design) — 教学设计师：中小学各学科教学设计助手（v3.0）
-- [skill-ai-prompt-architect](https://github.com/tanghua-git/skill-ai-prompt-architect) — AI 绘画提示词设计助手
+> **AI 整理，教师判断。** 核心判断、实践建议、研究空白必须由教师亲笔；AI 只给问句、空框与反例。
+> **证据先行。** 没有证据卡/矩阵，不写综述段落；没有来源，不立卡；"仅摘要"不冒充"已读全文"。
+> **格式即交付。** 默认 GB/T 7714—2025；申报书栏目、字数、文献限项以《申报规格卡》为准。
+> **可机检。** 字数、编号、格式、占位符、匿名词交给脚本，不靠模型自觉。
 
 ---
+
+## 🕘 版本记录
+
+- **v2.0.0（2026-12-15）**：新增 Step 0 申报适配、检索留痕、证据矩阵、Miles gap、GB/T 7714—2025、政策时效清单、AI 合规、lint 脚本与测试；补齐格式 B；重写三档流程；删除 `cnki_search.md`（由 `search_strategy.md` 替代）。
+- v1.0（2026-07）：三档流程 + 证据卡 + 防坑审查初始版。
 
 ## 📄 License
 
@@ -111,12 +120,4 @@ MIT © 2026 Tanghua (唐华)
 
 ---
 
-## 🤝 Contributing
-
-Found an issue or have a suggestion? Feel free to [open an issue](https://github.com/tanghua-git/skill-topic-research-review/issues) or submit a PR.
-
-If this skill is useful to you, consider giving it a ⭐ — it helps others discover it!
-
----
-
-*Built with ❤️ for K-12 educators. AI 整理，教师判断。*
+*Built with ❤ for K-12 educators. AI 整理，教师判断。*
